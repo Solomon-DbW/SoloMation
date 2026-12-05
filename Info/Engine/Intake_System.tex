@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+
+\section*{Engine Intake System}
+
+For horsepower and torque equations, required inputs, and airflow conversions, see
+\href{Power_and_Torque_Calculations.tex}{Power and Torque Calculations}.
+
+\subsection*{Minimum Intake Airflow}
+\begin{itemize}
+  \item 100 CFM (Mitsubushi Mirage)
+\end{itemize}
+
+\subsection*{Maximum Intake Airflow}
+\begin{itemize}
+  \item 1000+ CFM (Hennessey Venom F5)
+\end{itemize}
+
+\subsection*{Throttle Response and Tuning}
+Throttle position and calibration affect airflow, mixture, and combustion; their effect on output must be measured or modeled at a specified RPM and load.
+
+\subsection*{Air Density}
+For a basic dry-air estimate,
+\[
+\rho = \frac{p_{\text{abs}}}{R_{\text{air}}T},
+\]
+where pressure is absolute, temperature is in kelvins, and
+\(R_{\text{air}} \approx 287.05\ \mathrm{J/(kg\cdot K)}\).
+Use manifold conditions for engine airflow estimates.
+
+\subsection*{Pressure Losses and Restriction}
+Pressure losses through the intake reduce manifold pressure and available air mass. Measure manifold pressure after the restrictions when estimating engine airflow; boost gauge pressure alone is not absolute pressure.
+
+\subsection*{Volumetric Efficiency}
+Volumetric efficiency (VE) is the ratio of actual air inducted to the theoretical swept volume over the same period. Express it as a decimal in airflow calculations (for example, 85\% = 0.85). VE varies with RPM and engine setup; forced-induction engines can exceed 100\%.
+
+\subsection*{Turbocharging}
+An exhaust-driven compressor raises intake pressure and air density. Compressor pressure ratio is
+\[
+\frac{P_{\text{out,abs}}}{P_{\text{in,abs}}},
+\]
+using absolute pressures, not gauge pressures. Pressure ratio alone does not determine engine power.
+
+\subsection*{Supercharging}
+A mechanically driven compressor raises intake pressure and air density. As with turbocharging, engine output still depends on airflow, RPM, mixture, and efficiency.
+
+\end{document}

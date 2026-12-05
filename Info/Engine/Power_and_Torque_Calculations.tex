@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+
+\section*{Engine Power and Torque Calculations}
+
+Horsepower and torque depend on engine speed (RPM) and load. Bore, stroke, cylinder count, fuel type, and intake/exhaust specifications describe an engine, but do not by themselves determine its output. Use the formulas below with measured or explicitly estimated inputs.
+
+\subsection*{1. Engine Displacement}
+
+For bore \(B\), stroke \(S\), and cylinder count \(N\):
+\[
+V_d = \frac{\pi}{4}B^2SN.
+\]
+
+Use the same length unit for bore and stroke. If both are in millimeters:
+\begin{itemize}
+  \item \(V_d\) in \(\mathrm{mm^3}\) is the result of the formula.
+  \item \(V_d\) in cc (or \(\mathrm{cm^3}\)) is \(V_d(\mathrm{mm^3})/1000\).
+  \item \(V_d\) in liters is \(V_d(\mathrm{cc})/1000\).
+\end{itemize}
+For cubic inches, use bore and stroke in inches; the result is in \(\mathrm{in^3}\) (CID).
+
+\subsection*{2. Convert Torque and Engine Speed to Power}
+
+With torque \(T\) in newton-meters and engine speed \(n\) in revolutions per minute:
+\[
+P_{\mathrm{kW}} = \frac{T_{\mathrm{Nm}}n}{9549.3},
+\qquad
+P_{\mathrm{hp}} = \frac{T_{\mathrm{Nm}}n}{7121.0}.
+\]
+Here, hp is mechanical horsepower. For metric horsepower (PS), use
+\[
+P_{\mathrm{PS}} = \frac{T_{\mathrm{Nm}}n}{7023.5}.
+\]
+
+Conversely, from power and RPM:
+\[
+T_{\mathrm{Nm}}
+= \frac{9549.3P_{\mathrm{kW}}}{n}
+= \frac{7121.0P_{\mathrm{hp}}}{n}.
+\]
+
+These conversions require nonzero RPM. For power in watts,
+\[
+P = T\omega,
+\qquad
+\omega = \frac{2\pi n}{60},
+\]
+where \(\omega\) is in radians per second. Unit conversions:
+\(1\ \mathrm{hp}=745.7\ \mathrm{W}\),
+\(1\ \mathrm{kW}=1.3410\ \mathrm{hp}\), and
+\(1\ \text{lb-ft}=1.35582\ \mathrm{Nm}\).
+
+\subsection*{3. Estimate Torque from Brake Mean Effective Pressure}
+
+Brake mean effective pressure (BMEP) expresses average useful cylinder pressure over a cycle. If BMEP is known or estimated, displacement can be used to estimate crankshaft torque:
+\[
+T_{\mathrm{Nm}} =
+\frac{\mathrm{BMEP}_{\mathrm{Pa}}V_{d,\mathrm{m^3}}}{4\pi}
+\quad\text{(four-stroke)},
+\]
+\[
+T_{\mathrm{Nm}} =
+\frac{\mathrm{BMEP}_{\mathrm{Pa}}V_{d,\mathrm{m^3}}}{2\pi}
+\quad\text{(two-stroke)}.
+\]
+
+Then use the power formula above at the RPM of interest. For displacement in liters and BMEP in bar:
+\begin{itemize}
+  \item Four-stroke:
+  \(T_{\mathrm{Nm}}\approx 7.958 \times \mathrm{BMEP}_{\mathrm{bar}}
+  \times V_{d,\mathrm{L}}\).
+  \item Two-stroke:
+  \(T_{\mathrm{Nm}}\approx 15.915 \times \mathrm{BMEP}_{\mathrm{bar}}
+  \times V_{d,\mathrm{L}}\).
+\end{itemize}
+BMEP is not provided in the current engine reference files; it must come from a measurement, a validated engine model, or a clearly stated estimate.
+
+\subsection*{4. Estimate Intake Airflow from Displacement}
+
+For a four-stroke engine, estimated intake volume flow is
+\[
+Q_{\mathrm{m^3/min}} =
+V_{d,\mathrm{m^3}}\frac{n}{2}\mathrm{VE}.
+\]
+For a two-stroke engine:
+\[
+Q_{\mathrm{m^3/min}} =
+V_{d,\mathrm{m^3}}n\mathrm{VE}.
+\]
+
+VE (volumetric efficiency) is a decimal fraction: for example, 85\% is \(0.85\). Convert cubic meters per minute to CFM by multiplying by 35.3147. Equivalently, for a four-stroke engine with displacement in CID:
+\[
+Q_{\mathrm{CFM}} \approx
+\frac{\mathrm{CID}\times n\times\mathrm{VE}}{3456}.
+\]
+
+These are volume-flow estimates at the conditions used to define VE. For mass airflow, use
+\[
+\dot m_{\mathrm{air}} =
+Q_{\mathrm{m^3/s}}\rho_{\mathrm{air}},
+\]
+where \(\rho_{\mathrm{air}}\) is air density at the intake conditions. Boost pressure, intake temperature, humidity, and pressure losses affect density and airflow. The intake CFM ranges in
+\href{Intake_System.tex}{Intake System}
+do not specify RPM, VE, or test conditions, so they cannot alone determine horsepower.
+
+For a basic estimate of dry-air density, use the ideal gas law:
+\[
+\rho_{\mathrm{air}} =
+\frac{p_{\mathrm{abs}}}{R_{\mathrm{air}}T}.
+\]
+Use absolute pressure \(p_{\mathrm{abs}}\) in pascals, absolute temperature \(T\) in kelvins, and \(R_{\mathrm{air}}\approx287.05\ \mathrm{J/(kg\cdot K)}\). For humid air, use a moist-air density calculation or measured density.
+
+\subsection*{5. Estimate Power from Fuel Flow}
+
+If fuel mass flow, fuel lower heating value (LHV), and brake thermal efficiency are known:
+\[
+P_{\mathrm{kW}} =
+\dot m_{\mathrm{fuel,\,kg/s}}\times
+\mathrm{LHV}_{\mathrm{MJ/kg}}\times
+\eta_{\mathrm{brake}}\times 1000.
+\]
+Then calculate torque from power and RPM. Brake thermal efficiency is a decimal fraction. Fuel type alone is insufficient: LHV, fuel flow, and engine efficiency are also needed.
+
+When converting measured air flow to fuel flow, use mass-based air-fuel ratio:
+\[
+\mathrm{AFR} =
+\frac{\dot m_{\mathrm{air}}}{\dot m_{\mathrm{fuel}}},
+\qquad
+\dot m_{\mathrm{fuel}} =
+\frac{\dot m_{\mathrm{air}}}{\mathrm{AFR}}.
+\]
+AFR depends on fuel and mixture; do not assume one value for every fuel or operating condition.
+
+If brake-specific fuel consumption (BSFC) is available instead:
+\[
+P_{\mathrm{hp}} =
+\frac{\text{fuel flow}_{\text{lb/hr}}}
+{\text{BSFC}_{\text{lb/(hp\cdot hr)}}},
+\]
+or, with BSFC in \(\mathrm{g/kWh}\):
+\[
+P_{\mathrm{kW}} =
+\frac{\text{fuel flow}_{\text{g/s}}\times 3600}
+{\mathrm{BSFC}_{\mathrm{g/kWh}}}.
+\]
+
+\subsection*{What Is Needed for a Reliable Result?}
+\begin{itemize}
+  \item \textbf{Direct calculation:} torque and RPM measured at the same operating point. A dyno torque/RPM curve gives horsepower across the engine's speed range.
+  \item \textbf{Displacement-based estimate:} bore, stroke, cylinder count, engine cycle, RPM, and BMEP.
+  \item \textbf{Airflow/fuel-based estimate:} RPM, VE, intake pressure and temperature (or air density), fuel flow or air mass flow, fuel properties, mixture/air-fuel ratio as applicable, and a defensible efficiency or BSFC value.
+\end{itemize}
+
+Peak horsepower is the maximum calculated power over the RPM range; peak torque is the maximum torque over that range. They usually occur at different RPM. Specify whether the result is at the crankshaft or wheels: drivetrain losses separate the two, and require a measured or estimated drivetrain efficiency to convert between them.
+
+\end{document}
